@@ -24,4 +24,4 @@ It has three parts, and only the first is required:
 - [Troubleshooting](Troubleshooting)
 - [Building](Building) from source
 
-Downloads are on the [Releases](https://github.com/MikeLBN/hfs-media-suite/releases/latest) page.
+Downloads are on the [Releases](https://github.com/MikeLBN/hfs-media-suite/releases/latest) page, and the project's website is at https://mikelbn.github.io/hfs-media-suite/.
