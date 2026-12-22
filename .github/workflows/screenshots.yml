@@ -1,0 +1,65 @@
+name: screenshots
+
+# Takes the screenshots in a real HFS with a demo library (public-domain and openly licensed titles, made-up music)
+# and puts them on the screenshots branch, to be looked over before they go into docs/screenshots.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/screenshots/**']
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p /tmp/hfs && cd /tmp/hfs && npm i hfs@latest playwright --no-audit --no-fund
+          npx playwright install --with-deps chromium > /dev/null
+      - name: Demo library
+        run: bash tools/screenshots/demo-library.sh /tmp/demo
+      - name: Run HFS and take the screenshots
+        run: |
+          set -e
+          W=/tmp/hfsw; mkdir -p $W/plugins; cp -r plugin/media-suite $W/plugins/media-suite
+          cat > $W/config.yaml <<YAML
+          port: 18080
+          open_browser_at_start: false
+          enable_plugins: [media-suite]
+          accounts:
+            admin: { password: adminpw, admin: true }
+          vfs:
+            can_see: true
+            can_read: '*'
+            children:
+              - { name: Movies, source: /tmp/demo/Movies }
+              - { name: Series, source: /tmp/demo/Series }
+              - { name: Music, source: /tmp/demo/Music }
+          plugins_config:
+            media-suite: { ffmpegPath: /usr/bin/ffmpeg, stills: "off", musicOnlineCovers: "off", musicRoots: "/Music/", menuLinks: true }
+          YAML
+          node /tmp/hfs/node_modules/hfs/src/index.js --cwd $W > /tmp/hfs.log 2>&1 &
+          B=http://127.0.0.1:18080
+          for i in $(seq 90); do curl -fs $B/~/media-suite/login -o /dev/null && break; sleep 1; done
+          J=/tmp/jar; curl -fs -c $J -H 'content-type: application/json' -H 'x-hfs-anti-csrf: 1' -X POST --data '{"username":"admin","password":"adminpw"}' $B/~/api/login > /dev/null
+          curl -fs -b $J -X POST -H 'x-hfs-anti-csrf: 1' $B/~/media-suite/scan > /dev/null
+          curl -fs -b $J -X POST -H 'x-hfs-anti-csrf: 1' $B/~/media-suite/music/scan > /dev/null
+          # wait for the titles and their artwork lookups
+          for i in $(seq 60); do n=$(curl -fs -b $J $B/~/media-suite/catalog | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);console.log(Object.keys(j.artworks||{}).length)})'); echo "artwork for $n titles"; [ "$n" -ge 17 ] && break; sleep 5; done
+          sleep 10
+          cd /tmp/hfs && cp "$GITHUB_WORKSPACE/tools/screenshots/shots.mjs" . && node shots.mjs $B /tmp/shots "$GITHUB_WORKSPACE"
+          tail -30 /tmp/hfs.log
+      - name: Put them on the screenshots branch
+        run: |
+          set -e
+          cd /tmp/shots && git init -q && git checkout -q -b screenshots
+          git add -A && git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Screenshots from ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots
