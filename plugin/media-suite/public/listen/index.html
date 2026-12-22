@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* in the Android app: it plays here, no hfs folders */if(window.MediaSuiteApp||/MediaSuiteApp\//.test(navigator.userAgent))document.documentElement.classList.add("in-app");else if(/Windows NT/.test(navigator.userAgent)||document.documentElement.classList.contains("via-pc"))document.documentElement.classList.add("pc-ok")/* a Windows browser: "this pc" plays in MPC-HC here, through the Media Suite helper */</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#242632">
+<title>Music</title>
+<link rel="stylesheet" href="./music.css">
+<script defer src="./music.js"></script>
+
+<script defer src="/~/media-suite/keys.js"></script>
+<link rel="stylesheet" href="/~/media-suite/remote.css">
+<script defer src="/~/media-suite/remote.js"></script>
+<script defer src="/~/media-suite/account.js" data-page="music"></script>
+<script defer src="/~/media-suite/helper-update.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumbs" aria-label="Location">
+    <a class="crumb-home" href="/">home</a><a class="crumb" href="#" id="crumbMusic">/music</a><span class="crumb" id="crumbArtist" hidden></span>
+  </nav>
+  <div class="top-actions">
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <input id="search" type="search" placeholder="search albums, artists, songs…" autocomplete="off" aria-label="Search albums, artists and songs">
+    </label>
+    <button id="filterToggle" class="field-btn" type="button" aria-expanded="false" aria-controls="filterPanel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg><span>filters</span><b id="filterCount" hidden></b>
+    </button>
+    <button id="manageBtn" class="field-btn" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>manage</span><b id="attentionCount" hidden></b>
+    </button>
+    <div class="where-switch" role="radiogroup" aria-label="Where to play">
+      <button type="button" role="radio" data-where="here" aria-checked="false" title="play here, in this browser"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg><span>here</span></button>
+      <button type="button" role="radio" data-where="pc" aria-checked="false" title="play in MPC-HC on this PC (needs the Media Suite helper)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="10.5" rx="1.5"/><path d="M2.5 19h19"/></svg><span>this pc</span></button>
+      <p class="pc-note" role="status">The Media Suite helper isn't running on this computer. <a href="/~/media-suite/MediaSuiteHelper.exe" download>Download MediaSuiteHelper.exe</a> and run it once.</p>
+    </div>
+    <label class="sort-wrap" title="sort">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/></svg>
+      <select id="sort" class="field" aria-label="Sort">
+        <option value="artist">artist a–z</option>
+        <option value="title">album a–z</option>
+        <option value="year">newest year</option>
+        <option value="added">recently added</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="filterPanel" class="filter-panel" hidden aria-label="Filters">
+    <label class="filter grow">artist
+      <input id="fArtist" class="field" list="artistList" placeholder="any" autocomplete="off"></label>
+    <label class="filter">genre
+      <select id="fGenre" class="field"><option value="">any</option></select></label>
+    <label class="filter">year from
+      <select id="fYearFrom" class="field"><option value="">any</option></select></label>
+    <label class="filter">to
+      <select id="fYearTo" class="field"><option value="">any</option></select></label>
+    <label class="filter">quality
+      <select id="fQuality" class="field"><option value="">any</option></select></label>
+    <label class="filter">format
+      <select id="fFormat" class="field"><option value="">any</option></select></label>
+    <button id="clearFilters" class="quiet-btn" type="button">clear all</button>
+    <datalist id="artistList"></datalist><datalist id="genreList"></datalist>
+  </section>
+
+  <div id="chips" class="chips" aria-label="Active filters"></div>
+  <div class="statusline">
+    <div class="views" role="tablist" aria-label="View">
+      <button type="button" role="tab" data-view="albums" aria-selected="true">albums</button>
+      <button type="button" role="tab" data-view="artists" aria-selected="false">artists</button>
+      <button type="button" role="tab" data-view="songs" aria-selected="false">songs</button>
+      <button type="button" role="tab" data-view="folders" aria-selected="false">folders</button>
+    </div>
+    <span id="status" role="status">loading…</span>
+    <button id="shuffleAll" class="quiet-btn small" type="button" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h4v4M4 20l16-16M20 16v4h-4M15 15l5 5M4 4l5 5"/></svg><span id="shuffleLabel">shuffle all</span>
+    </button>
+  </div>
+  <div id="error" class="error" hidden></div>
+  <section id="albums" class="album-grid" aria-label="Albums" aria-busy="true"><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span><span class="sk-album"><i></i><b></b></span></section>
+  <div id="sentinel" class="load-sentinel" aria-hidden="true"></div>
+</main>
+
+<dialog id="album" aria-labelledby="albumTitle">
+  <button class="round-btn close-album" id="closeAlbum" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="album-head">
+    <div class="album-cover" id="albumCover"></div>
+    <div class="album-info">
+      <h2 id="albumTitle"></h2>
+      <button class="artist-link" id="albumArtist" type="button"></button>
+      <p class="album-facts" id="albumFacts"></p>
+      <p class="album-quality" id="albumQuality"></p>
+      <div class="album-actions">
+        <button class="btn primary" id="albumPlay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M8 5v14l11-7z"/></svg>play</button>
+        <button class="btn" id="albumShuffle" type="button">shuffle</button>
+        <button class="btn" id="albumQueue" type="button">add to queue</button>
+        <a class="btn" id="albumFolder" target="_blank" rel="noopener" hidden>open in hfs</a>
+        <div class="title-menu" id="albumMenuWrap" hidden>
+          <button class="btn icon-btn" id="menuBtn" type="button" aria-label="More options" aria-haspopup="menu" aria-expanded="false" aria-controls="albumMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+          <div class="menu" id="albumMenu" role="menu" hidden>
+            <button role="menuitem" type="button" id="editToggle">edit details</button>
+            <label role="menuitem" class="file-item">change cover<input type="file" id="coverFile" accept="image/jpeg,image/png,image/webp"></label>
+            <button role="menuitem" type="button" id="coverReset">find cover again</button>
+            <button role="menuitem" type="button" id="hideToggle">hide album</button>
+            <p class="menu-facts" id="adminFacts"></p>
+          </div>
+        </div>
+      </div>
+      <p class="notice" id="albumNotice" role="status"></p>
+    </div>
+  </div>
+  <section class="album-admin" id="albumAdmin" hidden aria-label="Manage this album">
+    <form class="edit-form" id="editForm" hidden>
+      <label>title<input class="field" name="title" autocomplete="off"></label>
+      <label>artist<input class="field" name="artist" autocomplete="off" list="artistList"></label>
+      <label class="short">year<input class="field" name="year" inputmode="numeric" autocomplete="off"></label>
+      <label>genre<input class="field" name="genre" autocomplete="off" list="genreList"></label>
+      <div class="edit-actions"><button class="btn primary" type="submit">save</button><button class="btn" type="button" id="editRevert">use tags again</button><button class="btn" type="button" id="editCancel">cancel</button></div>
+      <p class="hint">changes are kept by the plugin; your files aren't modified. leave a field empty to use what the files say.</p>
+    </form>
+  </section>
+  <ol class="tracklist" id="tracklist"></ol>
+</dialog>
+
+<dialog id="manage" aria-labelledby="manageTitle">
+  <button class="round-btn close-album" id="closeManage" type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <div class="manage-body">
+    <h2 id="manageTitle">library <a class="status-link" href="/media/status">status page</a></h2>
+    <div class="stats" id="stats"></div>
+    <div class="scan-row">
+      <button class="btn primary" id="rescan" type="button">rescan now</button>
+      <span id="scanState" role="status"></span>
+    </div>
+    <p class="warn" id="toolWarn" hidden></p>
+    <div id="attention"></div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<aside id="player" class="player" aria-label="Player" hidden>
+  <button class="now" id="nowOpen" type="button" aria-label="Open the album that's playing">
+    <span class="now-cover" id="nowCover"></span>
+    <span class="now-text"><strong id="nowTitle">nothing playing</strong><span id="nowSub"></span><span class="now-q"><span id="nowQuality"></span><span class="now-time" id="nowTime"></span></span></span>
+  </button>
+  <div class="transport">
+    <button type="button" id="shuffleBtn" class="mode" aria-pressed="false" aria-label="Shuffle" title="shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h4v4M4 20l16-16M20 16v4h-4M15 15l5 5M4 4l5 5"/></svg></button>
+    <button type="button" id="prevBtn" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6v12"/><path class="solid" d="M18 6.5v11L10 12z"/></svg></button>
+    <button type="button" id="playBtn" class="play" aria-label="Play or pause"><svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path class="solid" d="M8 5v14l11-7z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5v13M15 5.5v13"/></svg></button>
+    <button type="button" id="stopBtn" aria-label="Stop" title="stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg></button>
+    <button type="button" id="nextBtn" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 6v12"/><path class="solid" d="M6 6.5v11l8-5.5z"/></svg></button>
+    <button type="button" id="repeatBtn" class="mode" data-repeat="off" aria-label="Repeat: off" title="repeat: off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg><span class="one">1</span></button>
+  </div>
+  <div class="tools">
+    <span class="time" id="timeText"></span>
+    <button type="button" class="tool" id="volumeBtn" aria-label="Volume" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="vol-wave" d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/><path class="vol-off" d="M16 10l4 4M20 10l-4 4"/></svg></button>
+    <button type="button" class="tool" id="queueBtn" aria-label="Queue" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h7M17 14v6M14 17h6"/></svg></button>
+    <button type="button" class="tool close-btn" id="closeBtn" aria-label="End playback" title="end playback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v7"/><path d="M7.5 6.8a7 7 0 1 0 9 0"/></svg></button>
+    <button type="button" class="tool more-btn" id="moreBtn" aria-label="More controls" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="solid" cx="5.5" cy="12" r="1.6"/><circle class="solid" cx="12" cy="12" r="1.6"/><circle class="solid" cx="18.5" cy="12" r="1.6"/></svg></button>
+  </div>
+  <div class="progress" id="progress" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressFill"></div></div>
+  <div class="popover" id="volumePop" hidden>
+    <input type="range" id="volume" min="0" max="100" step="1" aria-label="Volume"><span id="volumeValue"></span>
+    <button type="button" class="quiet-btn small" id="muteBtn">mute</button>
+  </div>
+  <div class="popover more-menu" id="morePop" role="menu" hidden>
+    <button type="button" role="menuitem" data-proxy="#shuffleBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4h4v4M4 20l16-16M20 16v4h-4M15 15l5 5M4 4l5 5"/></svg><span>shuffle</span><b data-state="shuffle"></b></button>
+    <button type="button" role="menuitem" data-proxy="#repeatBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l3 3-3 3"/><path d="M4 11V9a3 3 0 0 1 3-3h13"/><path d="M7 21l-3-3 3-3"/><path d="M20 13v2a3 3 0 0 1-3 3H4"/></svg><span>repeat</span><b data-state="repeat"></b></button>
+    <button type="button" role="menuitem" data-proxy="#stopBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg><span>stop</span></button>
+    <button type="button" role="menuitem" data-proxy="#volumeBtn" data-closes><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg><span>volume</span><b data-state="volume"></b></button>
+    <button type="button" role="menuitem" data-proxy="#queueBtn" data-closes><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 11h12M4 16h7M17 14v6M14 17h6"/></svg><span>queue</span><b data-state="queue"></b></button>
+    <button type="button" role="menuitem" data-proxy="#closeBtn" class="danger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v7"/><path d="M7.5 6.8a7 7 0 1 0 9 0"/></svg><span data-state="close">end playback</span></button>
+  </div>
+  <div class="popover queue" id="queuePop" hidden>
+    <div class="queue-head"><strong>queue</strong><span id="queueCount"></span><button type="button" class="quiet-btn small" id="queueShuffle">shuffle</button><button type="button" class="quiet-btn small" id="queueClear">clear</button></div>
+    <ol id="queueList"></ol>
+  </div>
+</aside>
+<audio id="audio" preload="auto"></audio>
+</body>
+</html>

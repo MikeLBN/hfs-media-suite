@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <WebView
+        android:id="@+id/web"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg" />
+
+    <ProgressBar
+        android:id="@+id/pageProgress"
+        style="@android:style/Widget.DeviceDefault.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="3dp"
+        android:layout_gravity="top"
+        android:max="100"
+        android:progressTint="@color/text"
+        android:progressBackgroundTint="@android:color/transparent"
+        android:visibility="gone" />
+
+    <!-- while the server loads: what's happening, and what to do if it doesn't -->
+    <LinearLayout
+        android:id="@+id/loading"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:clickable="true"
+        android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-light" android:text="HFS Media Suite" android:textColor="@color/text" android:textSize="34sp" android:letterSpacing="0.02" />
+        <TextView android:id="@+id/loadingNote" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:gravity="center" android:maxWidth="420dp"
+            android:fontFamily="sans-serif-light" android:textColor="@color/muted" android:textSize="15sp" />
+        <ProgressBar android:id="@+id/loadingBar" style="@android:style/Widget.DeviceDefault.ProgressBar.Horizontal"
+            android:layout_width="160dp" android:layout_height="wrap_content" android:layout_marginTop="22dp"
+            android:indeterminate="true" android:indeterminateTint="@color/muted" android:progressBackgroundTint="@color/line" />
+        <LinearLayout android:id="@+id/loadingActions" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:orientation="horizontal" android:visibility="gone">
+            <Button android:id="@+id/retry" android:layout_width="wrap_content" android:layout_height="46dp"
+                android:background="@drawable/pill" android:fontFamily="sans-serif-light" android:paddingStart="26dp" android:paddingEnd="26dp"
+                android:text="try again" android:textAllCaps="false" android:textColor="@color/text" android:textSize="15sp" />
+            <Button android:id="@+id/changeServer" android:layout_width="wrap_content" android:layout_height="46dp" android:layout_marginStart="10dp"
+                android:background="@android:color/transparent" android:fontFamily="sans-serif-light" android:paddingStart="18dp" android:paddingEnd="18dp"
+                android:text="change server" android:textAllCaps="false" android:textColor="@color/muted" android:textSize="15sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- first start, or the server can't be reached: where's the server? -->
+    <LinearLayout
+        android:id="@+id/setup"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-light" android:text="HFS Media Suite" android:textColor="@color/text" android:textSize="34sp" android:letterSpacing="0.02" />
+        <TextView android:id="@+id/setupNote" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:gravity="center"
+            android:fontFamily="sans-serif-light" android:text="where is your server?" android:textColor="@color/muted" android:textSize="15sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:layout_marginBottom="22dp"
+            android:gravity="center" android:fontFamily="sans-serif-light" android:textColor="@color/faint" android:textSize="13sp"
+            android:text="more than one address, one per line — say the home one first, then the one for away. if one doesn't answer, the next is tried." android:maxWidth="420dp" />
+        <EditText android:id="@+id/address" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:maxWidth="420dp" android:background="@drawable/field" android:fontFamily="sans-serif-light"
+            android:hint="http://192.168.1.10" android:importantForAutofill="no" android:inputType="textUri|textMultiLine"
+            android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingTop="12dp" android:paddingBottom="12dp" android:gravity="top|start" android:minLines="2" android:maxLines="4"
+            android:textColor="@color/text" android:textColorHint="@color/faint" android:textSize="16sp" />
+        <EditText android:id="@+id/user" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="10dp"
+            android:maxWidth="420dp" android:background="@drawable/field" android:fontFamily="sans-serif-light"
+            android:hint="user (optional)" android:autofillHints="username" android:inputType="text"
+            android:paddingStart="16dp" android:paddingEnd="16dp" android:singleLine="true"
+            android:textColor="@color/text" android:textColorHint="@color/faint" android:textSize="16sp" />
+        <EditText android:id="@+id/pass" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="10dp"
+            android:maxWidth="420dp" android:background="@drawable/field" android:fontFamily="sans-serif-light"
+            android:hint="password" android:autofillHints="password" android:inputType="textPassword"
+            android:imeOptions="actionGo" android:paddingStart="16dp" android:paddingEnd="16dp" android:singleLine="true"
+            android:textColor="@color/text" android:textColorHint="@color/faint" android:textSize="16sp" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:gravity="center" android:fontFamily="sans-serif-light" android:textColor="@color/faint" android:textSize="13sp" android:maxWidth="420dp"
+            android:text="with a user and password the app signs in by itself every time it opens; the password is kept encrypted on this phone. leave empty to use the sign-in page." />
+        <Button android:id="@+id/connect" android:layout_width="wrap_content" android:layout_height="46dp"
+            android:layout_marginTop="16dp" android:background="@drawable/pill" android:fontFamily="sans-serif-light"
+            android:paddingStart="28dp" android:paddingEnd="28dp" android:text="connect" android:textAllCaps="false"
+            android:textColor="@color/text" android:textSize="15sp" />
+    </LinearLayout>
+</FrameLayout>

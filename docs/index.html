@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HFS Media Suite: films, series and music for HFS</title>
+<meta name="description" content="Turn an HFS file server into a home media library: films and series, music, a Windows helper for MPC-HC and an Android app.">
+<meta name="theme-color" content="#242632">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#242632;--bg2:#1d1f27;--panel:#2a2e3a;--text:#f5f6f7;--muted:rgba(245,246,247,.66);--line:rgba(255,255,255,.08);--accent:#8fb4dd}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:linear-gradient(160deg,#2c303d 0%,var(--bg) 40%,var(--bg2) 100%) fixed;color:var(--text);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding:28px 0}
+nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--text);text-decoration:none;font-weight:500}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+nav a:hover{color:var(--text)}
+.hero{padding:64px 0 48px}
+.hero h1{margin:0 0 16px;font-weight:300;font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.1;letter-spacing:-.01em}
+.hero p{max-width:640px;margin:0 0 28px;color:var(--muted);font-size:1.15rem}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;background:#435464;color:#fff;text-decoration:none;font-weight:500}
+.btn:hover{background:#4f6377}
+.btn.quiet{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.quiet:hover{background:rgba(255,255,255,.06)}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{margin:0 0 20px;font-weight:300;font-size:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}
+.card{padding:22px;border:1px solid var(--line);border-radius:16px;background:rgba(42,46,58,.7)}
+.card h3{margin:0 0 8px;font-weight:500;font-size:1.1rem}
+.card p,.card li{color:var(--muted);font-size:.95rem}
+.card ul{margin:8px 0 0;padding-left:18px}
+.card .tag{display:inline-block;margin-bottom:10px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted);font-size:.78rem}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:0 0 12px}
+code{padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.3);font-size:.9em}
+.small{color:var(--muted);font-size:.85rem}
+footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <nav>
+    <a class="brand" href="./"><img src="icon.svg" width="28" height="28" alt="">HFS Media Suite</a>
+    <a href="#parts">What's in it</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/MikeLBN/hfs-media-suite/wiki">Docs</a>
+    <a href="https://github.com/MikeLBN/hfs-media-suite">GitHub</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Your HFS server,<br>now a media library.</h1>
+  <p>HFS Media Suite adds films and series, music, continue watching and the next episode to the
+  <a href="https://github.com/rejetto/hfs">HFS</a> file server. Play in the browser, in MPC-HC on a Windows PC, or on Android phones and TVs.</p>
+  <div class="btns">
+    <a class="btn" href="https://github.com/MikeLBN/hfs-media-suite/releases/latest">Download</a>
+    <a class="btn quiet" href="https://github.com/MikeLBN/hfs-media-suite/wiki/Installation">Installation guide</a>
+  </div>
+</div>
+
+<section id="parts">
+  <h2>What's in it</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">HFS plugin</span>
+      <h3>Media pages</h3>
+      <p>Pages of its own, so they work with HFS's stock theme or any other.</p>
+      <ul>
+        <li>Films and series with posters, artwork, stills and seasons</li>
+        <li>Music: albums from tags and folders, covers, a player</li>
+        <li>Continue watching for every HFS account</li>
+        <li>Buttons in HFS's menu bar, a status page for fixing matches</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Windows</span>
+      <h3>Helper for MPC-HC</h3>
+      <p>One small tray app, built only on what ships with Windows.</p>
+      <ul>
+        <li>Play on this PC in MPC-HC, from a share or streamed</li>
+        <li>Saves where you stopped, plays the next episode</li>
+        <li>A remote on your phone</li>
+        <li>Updates itself from the plugin</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Android</span>
+      <h3>App for phones and TVs</h3>
+      <p>The media pages with a real player built on mpv.</p>
+      <ul>
+        <li>MKV, HEVC, AV1, HDR tone mapping, styled subtitles</li>
+        <li>Next episode card, preferred languages</li>
+        <li>Subtitle styling with your own fonts</li>
+        <li>Android TV with remote control</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <h2>Install in a few minutes</h2>
+  <ol class="steps">
+    <li>Download <code>media-suite-plugin-1.0.N.zip</code> from the <a href="https://github.com/MikeLBN/hfs-media-suite/releases/latest">latest release</a> and unzip it into HFS's <code>plugins</code> folder.</li>
+    <li>In HFS's Admin panel, switch <b>media-suite</b> on and set your video and music folders and the ffmpeg path.</li>
+    <li>Open <code>http://your-server/media/</code> and sign in with your HFS account.</li>
+    <li>Optional: run <code>MediaSuiteHelper.exe</code> on Windows PCs with MPC-HC, and install the APK on Android.</li>
+  </ol>
+  <p class="small">Needs HFS 3 and FFmpeg on the HFS computer. Full guide in the <a href="https://github.com/MikeLBN/hfs-media-suite/wiki">wiki</a>.</p>
+</section>
+
+<footer>
+  <p>Made by Claude, Anthropic's AI model, directed by MikeLBN. Provided as is, without warranty of any kind; you use it at your own risk.
+  Not an official product of Anthropic, of HFS or of any company whose products it works with.
+  <a href="https://github.com/MikeLBN/hfs-media-suite#disclaimer">Disclaimer and dependencies</a>.</p>
+</footer>
+</div>
+</body>
+</html>

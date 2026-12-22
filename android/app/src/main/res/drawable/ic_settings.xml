@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a cog: the settings -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#F5F6F7" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M10.21,4.82 L10.52,2.11 L13.48,2.11 L13.79,4.82 A7.4,7.4 0 0,1 15.81,5.66 L17.95,3.96 L20.04,6.05 L18.34,8.19 A7.4,7.4 0 0,1 19.18,10.21 L21.89,10.52 L21.89,13.48 L19.18,13.79 A7.4,7.4 0 0,1 18.34,15.81 L20.04,17.95 L17.95,20.04 L15.81,18.34 A7.4,7.4 0 0,1 13.79,19.18 L13.48,21.89 L10.52,21.89 L10.21,19.18 A7.4,7.4 0 0,1 8.19,18.34 L6.05,20.04 L3.96,17.95 L5.66,15.81 A7.4,7.4 0 0,1 4.82,13.79 L2.11,13.48 L2.11,10.52 L4.82,10.21 A7.4,7.4 0 0,1 5.66,8.19 L3.96,6.05 L6.05,3.96 L8.19,5.66 A7.4,7.4 0 0,1 10.21,4.82 Z" />
+    <path android:strokeColor="#F5F6F7" android:strokeWidth="1.7" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M12,9a3,3 0,1 0,0 6a3,3 0,1 0,0 -6z" />
+</vector>

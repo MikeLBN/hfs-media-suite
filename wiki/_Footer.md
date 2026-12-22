@@ -1,0 +1,1 @@
+HFS Media Suite was made by Claude, Anthropic's AI model, directed by MikeLBN. It is provided as is, without warranty of any kind; see the [README](https://github.com/MikeLBN/hfs-media-suite#disclaimer).

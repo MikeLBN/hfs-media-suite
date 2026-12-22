@@ -1,0 +1,119 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['docs/**', 'wiki/**', '**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  plugin:
+    name: HFS plugin (in a real HFS, stock theme)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the scripts
+        run: |
+          set -e
+          for f in plugin/media-suite/plugin.js $(find plugin/media-suite/public -name '*.js'); do node --check "$f"; echo "ok $f"; done
+      - name: Run it in HFS
+        run: |
+          mkdir -p /tmp/hfs && cd /tmp/hfs && npm i hfs@latest --no-audit --no-fund
+          echo "HFS $(node -p "require('/tmp/hfs/node_modules/hfs/package.json').version")"
+          bash "$GITHUB_WORKSPACE/plugin/tests/stock-hfs.sh" /tmp/hfs/node_modules/hfs/src/index.js
+
+  helper:
+    name: Windows helper
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: cmd
+        run: helper\build.bat 1.0.${{ github.run_number }}
+      - name: Test
+        shell: cmd
+        run: helper\out\Tests.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: helper
+          path: helper/out/MediaSuiteHelper.exe
+
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.14.3
+      - name: Signing key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE" ]; then echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.jks"; echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"; else echo "No signing key in the secrets: the APKs get the debug key"; fi
+      - name: Build the APKs
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+      - name: Name the APKs
+        run: |
+          mkdir out
+          for f in android/app/build/outputs/apk/release/*.apk; do
+            n=$(basename "$f" | sed -e 's/app-//' -e 's/-release//' -e 's/-unsigned//')
+            cp "$f" "out/hfs-media-suite-1.0.${{ github.run_number }}-$n"
+          done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: out/*.apk
+
+  release:
+    name: Release v1.0.${{ github.run_number }}
+    needs: [plugin, helper, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Package
+        run: |
+          set -e
+          V=1.0.${{ github.run_number }}
+          mkdir -p dist stage
+          cp artifacts/helper/MediaSuiteHelper.exe dist/MediaSuiteHelper.exe
+          cp artifacts/android/*.apk dist/
+          # the plugin carries the helper, so the media pages can offer it and update it
+          cp -r plugin/media-suite stage/media-suite
+          rm -rf stage/media-suite/tests
+          mkdir -p stage/media-suite/public/pc
+          cp artifacts/helper/MediaSuiteHelper.exe stage/media-suite/public/pc/MediaSuiteHelper.exe
+          printf '%s' "$V" > stage/media-suite/public/pc/version.txt
+          (cd stage && zip -qr ../dist/media-suite-plugin-$V.zip media-suite)
+          unzip -l dist/media-suite-plugin-$V.zip | grep -q 'media-suite/public/pc/MediaSuiteHelper.exe'
+          ls -la dist
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: HFS Media Suite 1.0.${{ github.run_number }}
+          make_latest: true
+          body: |
+            - **media-suite-plugin-1.0.${{ github.run_number }}.zip**: the HFS plugin. Unzip it into HFS's `plugins` folder (it makes `plugins/media-suite`). It carries the Windows helper too.
+            - **MediaSuiteHelper.exe**: the Windows helper (plays in MPC-HC, continue watching, next episode, phone remote).
+            - **hfs-media-suite-1.0.${{ github.run_number }}-arm64-v8a.apk**: the Android app for most phones and TVs. Not sure? Take the **universal** APK.
+
+            Install and setup: https://github.com/${{ github.repository }}/wiki · Built from ${{ github.sha }}.
+          files: dist/*

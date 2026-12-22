@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="settings"
+        android:enabled="true"
+        android:icon="@drawable/ic_settings"
+        android:shortcutShortLabel="@string/settings">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="app.hfsmediasuite.player"
+            android:targetClass="app.hfsmediasuite.player.SettingsActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="server"
+        android:enabled="true"
+        android:icon="@drawable/ic_settings"
+        android:shortcutShortLabel="@string/change_server">
+        <intent
+            android:action="app.hfsmediasuite.player.SETUP"
+            android:targetPackage="app.hfsmediasuite.player"
+            android:targetClass="app.hfsmediasuite.player.MainActivity" />
+    </shortcut>
+</shortcuts>

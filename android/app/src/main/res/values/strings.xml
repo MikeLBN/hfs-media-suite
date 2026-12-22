@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HFS Media Suite</string>
+    <string name="change_server">change server</string>
+    <string name="settings">settings</string>
+</resources>

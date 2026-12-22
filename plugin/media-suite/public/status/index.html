@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#242632">
+<title>the media status page</title>
+<link rel="stylesheet" href="./media.css">
+<link rel="stylesheet" href="./status.css">
+<script defer src="./status.js"></script>
+
+<script defer src="/~/media-suite/keys.js"></script>
+<script defer src="/~/media-suite/account.js" data-page="status"></script>
+<link rel="stylesheet" href="/~/media-suite/remote.css">
+<script defer src="/~/media-suite/remote.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <nav class="crumbs" aria-label="Location">
+    <a class="crumb-home" href="/">home</a><a class="crumb" id="crumbMedia" href="./">/media</a><span class="crumb crumb-here">/status</span>
+  </nav>
+  <div class="top-actions"><span class="updated" id="updated" role="status"></span></div>
+</header>
+
+<main class="status-main">
+  <p class="denied" id="denied" hidden>sign in to HFS to see this page.</p>
+
+  <section class="cards" id="cards" aria-label="Overview">
+    <article class="card" id="cardVideo">
+      <h2><a href="./">movies &amp; series <span aria-hidden="true">→</span></a></h2>
+      <p class="big" id="videoTitles">…</p>
+      <p class="sub" id="videoFiles"></p>
+      <p class="sub faint" id="videoScan"></p>
+      <div class="card-actions"><button class="btn" type="button" id="videoRescan">rescan</button></div>
+    </article>
+    <article class="card" id="cardMusic">
+      <h2><a href="/listen/" id="musicHead">music <span aria-hidden="true">→</span></a></h2>
+      <p class="big" id="musicAlbums">…</p>
+      <p class="sub" id="musicTracks"></p>
+      <p class="sub faint" id="musicScan"></p>
+      <div class="card-actions"><button class="btn" type="button" id="musicRescan">rescan</button></div>
+    </article>
+    <article class="card" id="cardTools">
+      <h2>tools</h2>
+      <ul class="tools" id="tools"></ul>
+    </article>
+  </section>
+
+  <section class="block" aria-labelledby="matchTitle">
+    <div class="block-head">
+      <h2 id="matchTitle">matching</h2>
+      <p class="sub" id="matchSummary"></p>
+    </div>
+    <div class="match-bar">
+      <div class="seg" role="tablist" aria-label="Which titles">
+        <button type="button" role="tab" data-view="attention" aria-selected="true">needs a look <b id="nAttention"></b></button>
+        <button type="button" role="tab" data-view="all" aria-selected="false">all titles</button>
+        <button type="button" role="tab" data-view="ignored" aria-selected="false">ignored <b id="nIgnored"></b></button>
+      </div>
+      <label class="search small-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="filter" type="search" placeholder="find a title…" autocomplete="off" aria-label="Find a title">
+      </label>
+    </div>
+    <ul class="titles" id="titles"></ul>
+    <button class="btn small more" type="button" id="showMore" hidden>show more</button>
+  </section>
+
+  <section class="block" aria-labelledby="musicNeedsTitle">
+    <div class="block-head">
+      <h2 id="musicNeedsTitle">music library</h2>
+      <p class="sub">fixed from the manage panel on the music page</p>
+    </div>
+    <ul class="needs" id="musicNeeds"></ul>
+  </section>
+</main>
+
+<template id="editorTpl">
+  <div class="editor">
+    <div class="editor-bar">
+      <div class="seg small-seg" role="radiogroup" aria-label="Look for">
+        <button type="button" role="radio" data-kind="movie">movie</button>
+        <button type="button" role="radio" data-kind="series">series</button>
+      </div>
+      <form class="search editor-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input type="search" name="q" placeholder="title, or an IMDb link" autocomplete="off" aria-label="Title or IMDb link">
+      </form>
+    </div>
+    <p class="editor-note" role="status"></p>
+    <ul class="results"></ul>
+    <div class="editor-foot">
+      <button class="btn small" type="button" data-do="reset" title="forget this match and let the automatic lookup try again">look again automatically</button>
+      <button class="btn small" type="button" data-do="ignore" title="stop looking — it isn't a film or show">ignore</button>
+      <button class="btn small" type="button" data-do="cancel">cancel</button>
+    </div>
+  </div>
+</template>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#242632">
+<meta name="color-scheme" content="dark">
+<title>Media Suite remote</title>
+<style>
+:root { --text: #f5f6f7; --muted: #aab2be; --panel: rgba(36, 40, 52, .94); --line: rgba(255, 255, 255, .09); --accent: #78aaff; --danger: #ff8b8b; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  font: 15px/1.4 BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--text);
+  background: radial-gradient(circle at 0% 0%, rgb(77, 92, 104), rgb(36, 38, 50)) fixed; min-height: 100vh;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
+  display: flex; justify-content: center; user-select: none; -webkit-user-select: none;
+}
+main { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 14px; }
+header { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; letter-spacing: .02em; }
+header .dot { width: 8px; height: 8px; border-radius: 50%; background: #6c7380; flex: none; }
+header .dot.on { background: #6fdc9a; box-shadow: 0 0 8px #6fdc9a88; }
+header b { color: var(--text); font-weight: 600; letter-spacing: .08em; }
+header span:last-child { margin-left: auto; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+#title { font-size: 20px; font-weight: 650; line-height: 1.25; word-break: break-word; min-height: 25px; }
+#subtitle { color: var(--muted); margin-top: 2px; min-height: 20px; }
+#next { margin-top: 10px; font-size: 13px; color: var(--muted); display: none; }
+#next.show { display: block; }
+#next b { color: var(--text); font-weight: 600; }
+.seek { margin-top: 16px; }
+.times { display: flex; justify-content: space-between; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; margin-top: 6px; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; margin: 0; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--accent) var(--p, 0%), rgba(255, 255, 255, .16) var(--p, 0%)); }
+input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .16); }
+input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--accent); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--text); margin-top: -6px; border: 0; }
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--text); border: 0; }
+.transport { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: center; justify-items: center; margin-top: 10px; }
+button { font: inherit; color: var(--text); background: rgba(255, 255, 255, .07); border: 1px solid var(--line); border-radius: 14px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 12px; touch-action: manipulation; }
+button:active { transform: scale(.96); background: rgba(255, 255, 255, .14); }
+button:disabled { opacity: .4; }
+button.round { width: 56px; height: 56px; border-radius: 50%; padding: 0; }
+button.big { width: 72px; height: 72px; background: var(--text); color: #242632; border: 0; }
+button.on { background: rgba(120, 170, 255, .22); border-color: rgba(120, 170, 255, .5); }
+svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+button.big svg { width: 32px; height: 32px; fill: currentColor; stroke-width: 0; }
+.small { font-size: 12px; color: var(--muted); }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > * { flex: 1; }
+.label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin: 0 0 8px; }
+select { font: inherit; color: var(--text); background: rgba(0, 0, 0, .25); border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 0 10px; width: 100%; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.speeds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.speeds button { min-height: 38px; padding: 0; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+#vol { flex: 1; }
+#msg { min-height: 20px; font-size: 13px; color: var(--danger); text-align: center; }
+.empty #controls { opacity: .45; pointer-events: none; }
+</style>
+</head>
+<body class="empty">
+<main>
+  <header><span class="dot" id="dot"></span><b>MEDIA SUITE</b><span>remote</span><span id="machine"></span></header>
+
+  <section class="card">
+    <div id="title">Connecting…</div>
+    <div id="subtitle"></div>
+    <div id="next">Up next: <b id="nextLabel"></b></div>
+    <div id="controls">
+      <div class="seek">
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Position">
+        <div class="times"><span id="pos">0:00</span><span id="dur">0:00</span></div>
+      </div>
+      <div class="transport">
+        <button class="round" data-cmd="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M6 5v14"/><path d="M18 6l-9 6 9 6z"/></svg></button>
+        <button class="round" data-skip="-10" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" fill="currentColor" stroke="none" font-family="Segoe UI, sans-serif">10</text></svg></button>
+        <button class="round big" id="pp" data-cmd="playpause" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="ppIcon"><path d="M8 5.5v13l10.5-6.5z"/></svg></button>
+        <button class="round" data-skip="30" aria-label="Forward 30 seconds"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/><text x="12" y="15.5" text-anchor="middle" font-size="7.5" fill="currentColor" stroke="none" font-family="Segoe UI, sans-serif">30</text></svg></button>
+        <button class="round" data-cmd="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M6 6l9 6-9 6z"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="controls2">
+    <p class="label">Sound</p>
+    <div class="row">
+      <button class="round" id="mute" data-cmd="mute" aria-label="Mute" style="flex:none"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path id="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></button>
+      <input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume">
+      <span class="small" id="volText" style="flex:none;width:34px;text-align:right">100</span>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div><p class="label">Audio</p><select id="audio"><option>—</option></select></div>
+      <div><p class="label">Subtitles</p><select id="subs"><option>—</option></select></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button data-cmd="audionext">Next audio</button>
+      <button data-cmd="subnext">Next subtitles</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button data-cmd="subtoggle">Subtitles on/off</button>
+      <button data-cmd="subearlier" aria-label="Subtitles earlier">Sub −</button>
+      <button data-cmd="sublater" aria-label="Subtitles later">Sub +</button>
+    </div>
+  </section>
+
+  <section class="card" id="controls3">
+    <p class="label">Speed</p>
+    <div class="speeds" id="speeds"></div>
+    <div class="row" style="margin-top:12px">
+      <button data-cmd="fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Full screen</button>
+      <button data-cmd="stop"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Stop</button>
+    </div>
+  </section>
+
+  <div id="msg" role="status"></div>
+</main>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const clock = t => { t = Math.max(0, Math.round(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
+  const SPEEDS = [0.5, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 2];
+  let st = null, dragging = false, volDragging = false, msgTimer = 0, tracksKey = '';
+
+  const say = (text) => { $('#msg').textContent = text || ''; clearTimeout(msgTimer); if (text) msgTimer = setTimeout(() => $('#msg').textContent = '', 4000); };
+
+  async function send(body) {
+    try {
+      const r = await fetch('api/cmd', { method: 'POST', headers: { 'content-type': 'application/json', 'x-media-suite': '1' }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (!j.ok) say(j.error || 'That didn\'t work.');
+      setTimeout(poll, 250);
+    } catch { say('The helper on the PC isn\'t answering.'); }
+  }
+
+  for (const r of SPEEDS) {
+    const b = document.createElement('button');
+    b.textContent = r + '×'; b.dataset.rate = r;
+    $('#speeds').append(b);
+  }
+
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.cmd) send({ command: b.dataset.cmd });
+    else if (b.dataset.skip) send({ skip: Number(b.dataset.skip) });
+    else if (b.dataset.rate) send({ rate: Number(b.dataset.rate) });
+  });
+
+  const seek = $('#seek');
+  const paint = el => el.style.setProperty('--p', (el.value - el.min) / (el.max - el.min) * 100 + '%');
+  seek.addEventListener('input', () => { dragging = true; paint(seek); if (st && st.duration) $('#pos').textContent = clock(seek.value / 1000 * st.duration); });
+  seek.addEventListener('change', () => { if (st && st.duration) send({ seek: seek.value / 1000 * st.duration }); setTimeout(() => dragging = false, 600); });
+
+  const vol = $('#vol');
+  vol.addEventListener('input', () => { volDragging = true; paint(vol); $('#volText').textContent = vol.value; });
+  vol.addEventListener('change', () => { send({ volume: Number(vol.value) }); setTimeout(() => volDragging = false, 800); });
+
+  const pick = (sel) => sel.addEventListener('change', () => { if (sel.value) { tracksKey = ''; sel.blur(); send({ track: sel.value }); } });
+  pick($('#audio')); pick($('#subs'));
+
+  function fill(sel, tracks, active, empty) {
+    sel.innerHTML = '';
+    if (!tracks.length) { sel.append(new Option(empty, '')); sel.disabled = true; return; }
+    sel.disabled = false;
+    if (!active) sel.append(new Option('Choose…', ''));
+    for (const t of tracks) sel.append(new Option(t.name, t.id));
+    sel.value = active || '';
+  }
+
+  function render(s) {
+    st = s;
+    const playing = s.reachable && s.state >= 0;
+    document.body.classList.toggle('empty', !playing);
+    $('#dot').classList.toggle('on', !!s.reachable);
+    $('#machine').textContent = s.machine ? '· ' + s.machine : '';
+    if (!s.reachable) { $('#title').textContent = 'MPC-HC isn\'t answering'; $('#subtitle').textContent = 'Open MPC-HC on the PC, and turn on its web interface (Options → Player → Web Interface).'; }
+    else if (!playing || !s.title) { $('#title').textContent = 'Nothing playing'; $('#subtitle').textContent = 'Open something in MPC-HC, or press Play on this PC on the media page.'; }
+    else { $('#title').textContent = s.title; $('#subtitle').textContent = s.subtitle || ''; }
+    $('#next').classList.toggle('show', !!s.next);
+    $('#nextLabel').textContent = s.next || '';
+    if (!dragging) {
+      seek.value = s.duration ? Math.round(s.position / s.duration * 1000) : 0; paint(seek);
+      $('#pos').textContent = clock(s.position);
+    }
+    $('#dur').textContent = clock(s.duration);
+    $('#ppIcon').innerHTML = s.state === 2 ? '<rect x="6.5" y="5" width="3.8" height="14" rx="1"/><rect x="13.7" y="5" width="3.8" height="14" rx="1"/>' : '<path d="M8 5.5v13l10.5-6.5z"/>';
+    if (!volDragging) { vol.value = s.volume; paint(vol); $('#volText').textContent = s.volume; }
+    $('#mute').classList.toggle('on', !!s.muted);
+    $('#waves').style.display = s.muted ? 'none' : '';
+    for (const b of document.querySelectorAll('[data-rate]')) b.classList.toggle('on', Math.abs(Number(b.dataset.rate) - s.rate) < .01);
+    const key = JSON.stringify([s.tracks, s.audio, s.subtitles, s.activeAudio, s.activeSubtitle]);
+    if (key !== tracksKey && document.activeElement?.tagName !== 'SELECT') {
+      tracksKey = key;
+      const empty = s.tracks === 'loading' ? 'Reading the file…' : 'None found';
+      fill($('#audio'), s.audio || [], s.activeAudio, empty);
+      fill($('#subs'), s.subtitles || [], s.activeSubtitle, empty);
+    }
+  }
+
+  let failures = 0;
+  async function poll() {
+    try {
+      const r = await fetch('api/status', { cache: 'no-store' });
+      render(await r.json()); failures = 0;
+    } catch {
+      if (++failures > 2) { $('#dot').classList.remove('on'); $('#title').textContent = 'Can\'t reach the PC'; $('#subtitle').textContent = 'Is the Media Suite helper running there, and is this phone on the same Wi-Fi?'; }
+    }
+  }
+  poll();
+  setInterval(() => { if (!document.hidden) poll(); }, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+})();
+</script>
+</body>
+</html>
