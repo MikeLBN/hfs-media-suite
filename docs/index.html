@@ -39,6 +39,14 @@ ol.steps{margin:0;padding-left:22px}
 ol.steps li{margin:0 0 12px}
 code{padding:1px 6px;border-radius:6px;background:rgba(0,0,0,.3);font-size:.9em}
 .small{color:var(--muted);font-size:.85rem}
+.hero-shot{display:block;width:100%;margin:40px 0 0;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.shots figure{margin:0}
+.shots img{display:block;width:100%;border:1px solid var(--line);border-radius:12px}
+.shots figcaption{margin-top:8px;color:var(--muted);font-size:.9rem}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:18px}
+.phones img{display:block;width:100%;max-width:260px;margin:0 auto;border:1px solid var(--line);border-radius:22px}
+.phones figure{margin:0;text-align:center}.phones figcaption{margin-top:8px;color:var(--muted);font-size:.9rem}
 footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
 </style>
 </head>
@@ -48,6 +56,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
   <nav>
     <a class="brand" href="./"><img src="icon.svg" width="28" height="28" alt="">HFS Media Suite</a>
     <a href="#parts">What's in it</a>
+    <a href="#screenshots">Screenshots</a>
     <a href="#install">Install</a>
     <a href="https://github.com/MikeLBN/hfs-media-suite/wiki">Docs</a>
     <a href="https://github.com/MikeLBN/hfs-media-suite">GitHub</a>
@@ -62,6 +71,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
     <a class="btn" href="https://github.com/MikeLBN/hfs-media-suite/releases/latest">Download</a>
     <a class="btn quiet" href="https://github.com/MikeLBN/hfs-media-suite/wiki/Installation">Installation guide</a>
   </div>
+  <img class="hero-shot" src="screenshots/movies-and-series.png" alt="The movies and series page" width="1440" height="900">
 </div>
 
 <section id="parts">
@@ -101,6 +111,24 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);color:var(--muted);f
       </ul>
     </div>
   </div>
+</section>
+
+<section id="screenshots">
+  <h2>Screenshots</h2>
+  <div class="shots">
+    <figure><img src="screenshots/title.png" alt="A movie's page" loading="lazy"><figcaption>A movie's page: artwork, details, cast and crew</figcaption></figure>
+    <figure><img src="screenshots/music.png" alt="The music page" loading="lazy"><figcaption>Music: albums from tags and folders</figcaption></figure>
+    <figure><img src="screenshots/album.png" alt="An album" loading="lazy"><figcaption>An album, ready to play here or on a PC</figcaption></figure>
+    <figure><img src="screenshots/status.png" alt="The status page" loading="lazy"><figcaption>The status page: scans, tools and matching</figcaption></figure>
+    <figure><img src="screenshots/hfs-menu-bar.png" alt="Buttons in HFS's menu bar" loading="lazy"><figcaption>HFS's stock theme with the two new menu bar buttons</figcaption></figure>
+    <figure><img src="screenshots/sign-in.png" alt="The sign-in page" loading="lazy"><figcaption>Sign in with your HFS account</figcaption></figure>
+  </div>
+  <div class="phones">
+    <figure><img src="screenshots/phone-movies.png" alt="Movies on a phone" loading="lazy"><figcaption>On a phone</figcaption></figure>
+    <figure><img src="screenshots/phone-music.png" alt="Music on a phone" loading="lazy"><figcaption>Music on a phone</figcaption></figure>
+    <figure><img src="screenshots/phone-remote.png" alt="The Windows helper's remote" loading="lazy"><figcaption>The Windows helper's phone remote</figcaption></figure>
+  </div>
+  <p class="small">Shown with public-domain movies and made-up music.</p>
 </section>
 
 <section id="install">

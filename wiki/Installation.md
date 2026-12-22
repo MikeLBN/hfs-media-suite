@@ -19,7 +19,11 @@
 5. Press **Rescan library** and **Rescan music**. Progress shows in HFS's log.
 6. Open `http://<your server>/media/` in a browser and sign in.
 
+   ![The sign-in page](https://raw.githubusercontent.com/MikeLBN/hfs-media-suite/main/docs/screenshots/sign-in.png)
+
 With HFS's stock theme, the file pages also get **Movies & series** and **Music** buttons in the menu bar. You can switch them off in the plugin's settings.
+
+![Buttons in HFS's menu bar](https://raw.githubusercontent.com/MikeLBN/hfs-media-suite/main/docs/screenshots/hfs-menu-bar.png)
 
 See [Plugin settings](Plugin-settings) for the rest.
 

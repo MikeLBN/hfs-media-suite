@@ -1,6 +1,8 @@
 # HFS Media Suite
 
 HFS Media Suite turns an [HFS](https://github.com/rejetto/hfs) file server into a home media library.
+![Movies and series](https://raw.githubusercontent.com/MikeLBN/hfs-media-suite/main/docs/screenshots/movies-and-series.png)
+
 It has three parts, and only the first is required:
 
 - **The HFS plugin** adds a movies and series page (`/media`), a music page (`/listen`) and a status page. It works with HFS's stock theme and with any other theme, because the media pages are its own.

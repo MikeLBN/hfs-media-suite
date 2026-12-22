@@ -4,6 +4,8 @@ Turns an [HFS](https://github.com/rejetto/hfs) (HTTP File Server) into a home me
 a music page, a Windows helper that plays in MPC-HC, and an Android app for phones and Android TV.
 It works with HFS's stock theme; the media pages are the plugin's own and don't depend on any theme.
 
+![Movies and series in HFS Media Suite](docs/screenshots/movies-and-series.png)
+
 **Website:** https://mikelbn.github.io/hfs-media-suite/ · **Docs:** the [wiki](https://github.com/MikeLBN/hfs-media-suite/wiki) · **Downloads:** [Releases](https://github.com/MikeLBN/hfs-media-suite/releases/latest)
 
 ## What's in it
@@ -13,6 +15,26 @@ It works with HFS's stock theme; the media pages are the plugin's own and don't 
 | HFS plugin | `plugin/media-suite` | Movies and series at `/media` (posters, artwork, stills, seasons, continue watching, next episode), music at `/listen` (albums from tags and folders, covers, a player in the browser), a status page, buttons in HFS's menu bar |
 | Windows helper | `helper` | `MediaSuiteHelper.exe`, a tray app: "Play on this PC" opens movies, episodes and music in MPC-HC, saves where you stopped, plays the next episode, a remote for your phone, and the library for other devices through this PC. Updates itself from the plugin |
 | Android app | `android` | The media pages in an app with a real player (libmpv: MKV, HEVC, AV1, HDR tone mapping, styled subtitles), continue watching, next episode, subtitle styling, Android TV |
+
+## Screenshots
+
+| | |
+|---|---|
+| ![A movie's page](docs/screenshots/title.png) | ![The music page](docs/screenshots/music.png) |
+| A movie's page: artwork, details, cast and crew | Music: albums from tags and folders, with a player |
+| ![An album](docs/screenshots/album.png) | ![The status page](docs/screenshots/status.png) |
+| An album | The status page: scans, tools and matching |
+
+| | | |
+|---|---|---|
+| ![On a phone](docs/screenshots/phone-movies.png) | ![Music on a phone](docs/screenshots/phone-music.png) | ![The remote](docs/screenshots/phone-remote.png) |
+| The pages on a phone | Music on a phone | The Windows helper's remote |
+
+HFS's stock theme gets two buttons in its menu bar:
+
+![Buttons in HFS's menu bar](docs/screenshots/hfs-menu-bar.png)
+
+The screenshots use public-domain movies and made-up music, and are taken by GitHub Actions in a real HFS (`tools/screenshots`).
 
 ## Quick start
 

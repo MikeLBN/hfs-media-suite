@@ -18,6 +18,10 @@ with nothing to install. It uses only what ships with Windows (.NET Framework 4.
 - **Updates**: the plugin carries the newest helper. When this PC's helper is older, the media and music pages offer **Update**,
   and the helper replaces itself and restarts. The helper's folder must be writable.
 
+<img src="https://raw.githubusercontent.com/MikeLBN/hfs-media-suite/main/docs/screenshots/phone-remote.png" alt="The remote on a phone" width="300">
+
+The remote on a phone, at `http://<this PC>:13580`.
+
 ## How it plays files
 
 The helper never hands MPC-HC an address that asks for a sign-in. It plays each file one of two ways:

@@ -2,6 +2,10 @@
 
 The app shows the media pages from your server, with its own video player behind Play. It runs on phones, tablets and Android TV (Android 8 or newer).
 
+<img src="https://raw.githubusercontent.com/MikeLBN/hfs-media-suite/main/docs/screenshots/phone-movies.png" alt="The movies page on a phone" width="280"> <img src="https://raw.githubusercontent.com/MikeLBN/hfs-media-suite/main/docs/screenshots/phone-music.png" alt="The music page on a phone" width="280">
+
+The media pages on a phone: the app shows these same pages, with its own player behind Play.
+
 ## Install
 
 Every release has APKs:
