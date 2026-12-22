@@ -17,7 +17,7 @@ Download it on the device and open it. Android asks once to allow installs from 
 Enter your server's address (like `http://192.168.1.10:8080`) and your HFS user name and password. They're kept encrypted on the device.
 When HFS forgets the sign-in after a while, the app signs in again by itself and reloads the page.
 
-The app opens the films and series page, so keep the plugin's page address at `/media`.
+The app opens the movies and series page, so keep the plugin's page address at `/media`.
 
 ## The player
 

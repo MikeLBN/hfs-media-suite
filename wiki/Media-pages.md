@@ -2,13 +2,13 @@
 
 The pages are served by the plugin itself, so they look the same with any HFS theme. Everyone signs in with their HFS account.
 
-## Films and series (`/media`)
+## Movies and series (`/media`)
 
-- Rows of recently added films and series, and continue watching for your account
+- Rows of recently added movies and series, and continue watching for your account
 - Filters, search and sorting; collections; seasons and episodes
 - **Play**: in a Windows browser, choose **this pc** to play in MPC-HC through the [Windows helper](Windows-helper). In the [Android app](Android-app), it plays in the app's player
 - Where you stopped is saved per HFS account, and series carry on with the next episode
-- Download links for films and episodes
+- Download links for movies and episodes
 - For accounts that can edit the library, a title's ☰ has edit details, change cover, find cover again and hide
 
 ## Music (`/listen`)

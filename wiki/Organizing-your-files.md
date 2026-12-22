@@ -2,7 +2,7 @@
 
 The plugin reads the folders you list in its settings. It recognizes most common layouts; these work best.
 
-## Films
+## Movies
 
 ```
 Movies/
@@ -27,7 +27,7 @@ Series/
 ```
 
 Episodes are found by `S01E01` or `1x01` in the name, or by `Season 1` (or `S01`, or `Specials`) folders with numbered files.
-A folder called `Series`, `Shows` or `TV` marks its contents as series; a folder called `Movies` marks films.
+A folder called `Series`, `Shows` or `TV` marks its contents as series; a folder called `Movies` marks movies.
 
 ## Extras
 
@@ -46,5 +46,5 @@ For music, a cover image in the album folder or a cover inside the files is used
 
 ## When a title is matched wrong
 
-Open the **status** page (from the films page, or `/media/status`). It lists titles that couldn't be matched and lets you fix
-them. On the films page, a title's ☰ menu has **edit details** and **change cover**, for accounts that can edit the library.
+Open the **status** page (from the movies page, or `/media/status`). It lists titles that couldn't be matched and lets you fix
+them. On the movies page, a title's ☰ menu has **edit details** and **change cover**, for accounts that can edit the library.

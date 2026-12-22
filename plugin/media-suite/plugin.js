@@ -35,20 +35,20 @@ function shareFor(source, shares) {
 }
 exports.shareFor = shareFor;
 
-exports.description = 'HFS Media Suite: films and series (/media) and music (/listen) libraries, with a Windows helper for MPC-HC and an Android app';
+exports.description = 'HFS Media Suite: movies and series (/media) and music (/listen) libraries, with a Windows helper for MPC-HC and an Android app';
 exports.version = 1;
 exports.apiRequired = 11.6;
 exports.frontend_js = ['menu.js']; // HFS's own file pages: buttons to the media pages in the menu bar
 
 exports.config = {
-  menuLinks: { type: "boolean", label: "Buttons in HFS's menu bar", defaultValue: true, frontend: true, helperText: "Adds \"Films & series\" and \"Music\" to the menu bar of HFS's file pages" },
+  menuLinks: { type: "boolean", label: "Buttons in HFS's menu bar", defaultValue: true, frontend: true, helperText: "Adds \"Movies & series\" and \"Music\" to the menu bar of HFS's file pages" },
   editors: { type: "select", label: "Who can edit the library", defaultValue: "admins", options: { "HFS admins only": "admins", "Every signed-in account": "all" }, helperText: "Editing details and covers, hiding titles, rescanning from the pages" },
   sharedTitle: { type: "show_html", html: "<h3 style=\"margin:22px 0 2px;font-weight:400;font-size:1.05em;opacity:.85\">Tools — used by both libraries</h3>" },
   ffmpegPath: { type: "real_path", label: "ffmpeg executable", helperText: "ffmpeg.exe or its folder; ffprobe must sit next to it. Makes video stills and covers, and reads music tags.", showIf: values => values.stills !== 'off' },
   ffmpegTest: { type: "show_html", showIf: values => values.stills !== 'off', html: "<div style=\"display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0\"><button type=\"button\" style=\"background:#435464;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer\" onclick=\"(async b=>{const t=b.nextElementSibling;b.disabled=true;t.textContent='Testing… (save settings first if you changed the path)';try{const r=await fetch('/~/media-suite/ffmpeg-check',{method:'POST',credentials:'same-origin',headers:{'x-hfs-anti-csrf':'1'}});const j=await r.json();if(!r.ok)throw Error(j.error||'HTTP '+r.status);t.textContent=(j.ok?'✓ ':'✕ ')+j.ffmpeg+(j.test?' — '+j.test:'')+' · '+j.stills+' stills, '+j.posters+' posters cached'+(j.queue?' · '+j.queue+' queued':'');}catch(e){t.textContent='Failed: '+e.message}finally{b.disabled=false}})(this)\">Test ffmpeg</button><span aria-live=\"polite\" style=\"font-size:.85em;opacity:.8\">Checks ffmpeg and makes one still</span></div>" },
   autoRescan: { type: "select", label: "Automatic rescan", defaultValue: "off", options: { "Off (only the button below)": "off", "Every 3 hours": "3", "Every 6 hours": "6", "Every 12 hours": "12", "Once a day, at a set time": "daily" }, helperText: "Rescans both libraries; picks up new, moved and deleted files" },
   autoRescanTime: { type: "string", label: "Daily rescan time", defaultValue: "04:00", helperText: "24-hour time on the HFS computer, e.g. 04:00", showIf: values => values.autoRescan === 'daily' },
-  videoTitle: { type: "show_html", html: "<h3 style=\"margin:22px 0 2px;font-weight:400;font-size:1.05em;opacity:.85\">Films and series</h3>" },
+  videoTitle: { type: "show_html", html: "<h3 style=\"margin:22px 0 2px;font-weight:400;font-size:1.05em;opacity:.85\">Movies and series</h3>" },
   mediaPagePath: { type: "string", label: "Page address", defaultValue: "/media", frontend: true, helperText: "Where the media page opens. The plugin serves it itself; no HFS folder is needed for it." },
   roots: { type: "string", multiline: true, label: "Video folders (HFS paths)", defaultValue: "/Movies/\n/Series/", helperText: "One or more HFS virtual folders, one per line" },
   stills: { type: "select", label: "Stills and image cache (ffmpeg)", defaultValue: "on", options: { "On: stills from your videos + small cached posters": "on", Off: "off" }, helperText: "Grabs one frame per movie/series (and episodes when opened) and stores posters as small WebP files. Runs one job at a time in the background." },

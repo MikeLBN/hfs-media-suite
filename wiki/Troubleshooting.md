@@ -19,7 +19,7 @@ By default only HFS admins can. Give the account Admin access in HFS, or set **W
 **The sign-in page says the user name or password is wrong, but they're right.**
 The account may be disabled, expired, or limited to some networks in HFS (Admin → Accounts).
 
-**No Films & series and Music buttons on HFS's file pages.**
+**No Movies & series and Music buttons on HFS's file pages.**
 They're in the stock theme's menu bar. Check **Buttons in HFS's menu bar** in the plugin's settings. A theme without HFS's menu bar won't show them; open `/media` directly.
 
 ## The Windows helper

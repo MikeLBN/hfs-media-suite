@@ -45,7 +45,7 @@ body:has(dialog[open]) .pm,.pm-moved .pm{visibility:hidden}
 </div></div>`
   const btn = wrap.querySelector('.pm-btn'), list = wrap.querySelector('.pm-list'), items = wrap.querySelector('.pm-items'), who = wrap.querySelector('.pm-who'), note = wrap.querySelector('.pm-note')
   const other = items.querySelector('.pm-other')
-  other.textContent = page === 'media' ? 'music' : 'films & series'
+  other.textContent = page === 'media' ? 'music' : 'movies & series'
   other.href = page === 'media' ? (inApp ? '/media/music/' : '/listen/') : '/media/'
   const getJson = async url => { const r = await fetch(url, { credentials: 'same-origin', cache: 'no-store', headers: { accept: 'application/json' } }); if (!r.ok) throw Error('HTTP ' + r.status); return r.json() }
   let looked = false

@@ -14,18 +14,18 @@
 3. Open HFS's Admin panel → **Plugins**. Switch **media-suite** on.
 4. Open the plugin's settings (the gear next to it):
    - **ffmpeg executable**: the path to `ffmpeg.exe` (or `ffmpeg`), or its folder. `ffprobe` must sit next to it. Press **Test ffmpeg**.
-   - **Video folders**: the HFS paths of your film and series folders, one per line, like `/Movies/` and `/Series/`. These are paths in HFS's shared files, not disk paths.
+   - **Video folders**: the HFS paths of your movie and series folders, one per line, like `/Movies/` and `/Series/`. These are paths in HFS's shared files, not disk paths.
    - **Music folders**: the HFS paths of your music, like `/Music/`.
 5. Press **Rescan library** and **Rescan music**. Progress shows in HFS's log.
 6. Open `http://<your server>/media/` in a browser and sign in.
 
-With HFS's stock theme, the file pages also get **Films & series** and **Music** buttons in the menu bar. You can switch them off in the plugin's settings.
+With HFS's stock theme, the file pages also get **Movies & series** and **Music** buttons in the menu bar. You can switch them off in the plugin's settings.
 
 See [Plugin settings](Plugin-settings) for the rest.
 
 ## 2. The Windows helper (optional)
 
-For Windows PCs where you want films and music to play in [MPC-HC](https://github.com/clsid2/mpc-hc):
+For Windows PCs where you want movies and music to play in [MPC-HC](https://github.com/clsid2/mpc-hc):
 
 1. Install MPC-HC and switch its web interface on: **View → Options → Player → Web Interface → Listen on port 13579**.
 2. Download `MediaSuiteHelper.exe` from the release, or from the link the media page shows on a Windows PC.

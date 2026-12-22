@@ -1,6 +1,6 @@
 # HFS Media Suite
 
-Turns an [HFS](https://github.com/rejetto/hfs) (HTTP File Server) into a home media library: a films and series page,
+Turns an [HFS](https://github.com/rejetto/hfs) (HTTP File Server) into a home media library: a movies and series page,
 a music page, a Windows helper that plays in MPC-HC, and an Android app for phones and Android TV.
 It works with HFS's stock theme; the media pages are the plugin's own and don't depend on any theme.
 
@@ -10,8 +10,8 @@ It works with HFS's stock theme; the media pages are the plugin's own and don't 
 
 | Part | Folder | What it does |
 |---|---|---|
-| HFS plugin | `plugin/media-suite` | Films and series at `/media` (posters, artwork, stills, seasons, continue watching, next episode), music at `/listen` (albums from tags and folders, covers, a player in the browser), a status page, buttons in HFS's menu bar |
-| Windows helper | `helper` | `MediaSuiteHelper.exe`, a tray app: "Play on this PC" opens films, episodes and music in MPC-HC, saves where you stopped, plays the next episode, a remote for your phone, and the library for other devices through this PC. Updates itself from the plugin |
+| HFS plugin | `plugin/media-suite` | Movies and series at `/media` (posters, artwork, stills, seasons, continue watching, next episode), music at `/listen` (albums from tags and folders, covers, a player in the browser), a status page, buttons in HFS's menu bar |
+| Windows helper | `helper` | `MediaSuiteHelper.exe`, a tray app: "Play on this PC" opens movies, episodes and music in MPC-HC, saves where you stopped, plays the next episode, a remote for your phone, and the library for other devices through this PC. Updates itself from the plugin |
 | Android app | `android` | The media pages in an app with a real player (libmpv: MKV, HEVC, AV1, HDR tone mapping, styled subtitles), continue watching, next episode, subtitle styling, Android TV |
 
 ## Quick start
@@ -50,7 +50,7 @@ It is not an official product of Anthropic, of HFS or of any company whose produ
 
 - [HFS](https://github.com/rejetto/hfs) by rejetto (GPL-3.0), the file server the plugin runs in
 - [FFmpeg](https://ffmpeg.org) with ffprobe, installed separately on the HFS computer
-- Online lookups by the plugin: Cinemeta (the public metadata service of [Stremio](https://www.stremio.com)) for matching films and series, posters and details, [Wikidata](https://www.wikidata.org) for cast and crew, and, when switched on, [MusicBrainz](https://musicbrainz.org) and the [Cover Art Archive](https://coverartarchive.org) for album covers
+- Online lookups by the plugin: Cinemeta (the public metadata service of [Stremio](https://www.stremio.com)) for matching movies and series, posters and details, [Wikidata](https://www.wikidata.org) for cast and crew, and, when switched on, [MusicBrainz](https://musicbrainz.org) and the [Cover Art Archive](https://coverartarchive.org) for album covers
 - Windows helper: .NET Framework 4.8 (part of Windows), [MPC-HC](https://github.com/clsid2/mpc-hc), optionally [yt-dlp](https://github.com/yt-dlp/yt-dlp) for web links; its QR code follows [QR Code generator](https://github.com/nayuki/QR-Code-generator) by Project Nayuki (MIT)
 - Android app: [Kotlin](https://kotlinlang.org) (Apache 2.0), the Android Gradle Plugin, and [libmpv for Android](https://github.com/jarnedemeulemeester/libmpv-android), which includes [mpv](https://mpv.io), [FFmpeg](https://ffmpeg.org), [libass](https://github.com/libass/libass) and [libplacebo](https://code.videolan.org/videolan/libplacebo), each under its own license (GPL/LGPL among them)
 - Build: [GitHub Actions](https://github.com/features/actions) with actions/checkout, setup-node, setup-java, gradle/actions, upload/download-artifact and [softprops/action-gh-release](https://github.com/softprops/action-gh-release)

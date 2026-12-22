@@ -8,9 +8,9 @@ const [B, OUT, REPO] = process.argv.slice(2)
 fs.mkdirSync(OUT, { recursive: true })
 const browser = await chromium.launch()
 const wait = ms => new Promise(r => setTimeout(r, ms))
-const shot = async (page, name) => { await wait(1200); await page.screenshot({ path: path.join(OUT, name + '.png') }); console.log('shot', name) }
+const shot = async (page, name, clip) => { await wait(1200); await page.screenshot({ path: path.join(OUT, name + '.png'), clip }); console.log('shot', name) }
 const desktop = { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, colorScheme: 'dark' }
-const phone = { viewport: { width: 393, height: 852 }, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true, colorScheme: 'dark',
+const phone = { viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, colorScheme: 'dark',
   userAgent: 'Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36' }
 
 async function signedIn(opts) {
@@ -29,12 +29,12 @@ async function signedIn(opts) {
 // films and series, music, status, HFS's own page with the menu bar buttons
 {
   const ctx = await signedIn(desktop), page = await ctx.newPage()
-  await page.goto(B + '/'); await page.waitForSelector('text=Films & series', { timeout: 30000 })
+  await page.goto(B + '/'); await page.waitForSelector('text=Movies & series', { timeout: 30000 })
   await shot(page, 'hfs-menu-bar')
   await page.goto(B + '/media/'); await page.waitForSelector('.media-card', { timeout: 30000 }); await wait(4000)
-  await shot(page, 'films-and-series')
+  await shot(page, 'movies-and-series')
   await page.locator('.media-card', { hasText: 'Metropolis' }).first().click().catch(() => page.locator('.media-card').first().click())
-  await wait(3000); await shot(page, 'title')
+  await wait(3000); await shot(page, 'title', { x: 0, y: 0, width: 1440, height: 700 }) // above the demo file's technical details
   await page.keyboard.press('Escape')
   await page.goto(B + '/media/#series').catch(() => {}); await wait(1500)
   await page.goto(B + '/listen/'); await page.waitForSelector('.album-card', { timeout: 30000 }); await wait(2500)
@@ -49,7 +49,7 @@ async function signedIn(opts) {
 {
   const ctx = await signedIn(phone), page = await ctx.newPage()
   await page.goto(B + '/media/'); await page.waitForSelector('.media-card', { timeout: 30000 }); await wait(4000)
-  await shot(page, 'phone-films')
+  await shot(page, 'phone-movies')
   await page.goto(B + '/listen/'); await page.waitForSelector('.album-card', { timeout: 30000 }); await wait(2500)
   await shot(page, 'phone-music')
   await ctx.close()
